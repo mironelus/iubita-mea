@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Surpriza pentru Andriușca ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap");
+
+      * {
+        -webkit-tap-highlight-color: transparent;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        overscroll-behavior: none;
+        touch-action: pan-y;
+      }
+
+      @keyframes floatHeart {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      .heart-float {
+        position: fixed;
+        font-size: clamp(18px, 4vw, 30px);
+        animation: floatHeart linear infinite;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      @keyframes kissFly {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--x), var(--y)) scale(0.2);
+          opacity: 0;
+        }
+      }
+
+      .kiss {
+        position: fixed;
+        animation: kissFly 3.2s ease-out forwards;
+        z-index: 60;
+        pointer-events: none;
+        text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+      }
+
+      @keyframes modalPop {
+        0% {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .modal-inner {
+        animation: modalPop 0.4s ease-out;
+      }
+
+      .nu-btn {
+        transition: all 0.65s cubic-bezier(0.25, 0.1, 0.25, 1);
+        position: fixed;
+        z-index: 9999;
+      }
+
+      .vintage-letter {
+        background: #f9f0d9;
+        background-image:
+          radial-gradient(
+            circle at 25% 25%,
+            rgba(139, 69, 19, 0.08) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 75% 75%,
+            rgba(139, 69, 19, 0.06) 0%,
+            transparent 50%
+          );
+        box-shadow:
+          0 20px 40px -10px rgba(0, 0, 0, 0.45),
+          inset 0 0 90px rgba(139, 69, 19, 0.18),
+          inset 0 0 30px rgba(255, 240, 200, 0.7);
+        border: 10px solid #8b4513;
+        font-family: "Playfair Display", Georgia, serif;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .vintage-letter::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 24px,
+          rgba(139, 69, 19, 0.04) 24px,
+          rgba(139, 69, 19, 0.04) 26px
+        );
+        pointer-events: none;
+      }
+
+      @keyframes rotateSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .round-photo {
+        animation: none;
+      }
+
+      /* Modal overlay - folosim fixed cu overflow scroll */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 50;
+        align-items: flex-start;
+        justify-content: center;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 16px;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .modal-box {
+        background: white;
+        border-radius: 24px;
+        padding: clamp(20px, 5vw, 40px);
+        width: 100%;
+        max-width: 440px;
+        text-align: center;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        margin: auto;
+        position: relative;
+      }
+
+      /* Fonturi responsive */
+      .title-lg {
+        font-size: clamp(22px, 6vw, 36px);
+      }
+      .title-md {
+        font-size: clamp(18px, 5vw, 28px);
+      }
+      .title-sm {
+        font-size: clamp(14px, 4vw, 20px);
+      }
+      .emoji-xl {
+        font-size: clamp(60px, 18vw, 120px);
+      }
+      .emoji-lg {
+        font-size: clamp(40px, 12vw, 80px);
+      }
+      .emoji-md {
+        font-size: clamp(28px, 8vw, 56px);
+      }
+
+      .btn-main {
+        width: 100%;
+        background: linear-gradient(to right, #ec4899, #ef4444);
+        color: white;
+        font-weight: 700;
+        font-size: clamp(16px, 4.5vw, 22px);
+        padding: 16px 24px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+        border: none;
+        cursor: pointer;
+        transition: transform 0.15s;
+        -webkit-appearance: none;
+      }
+
+      .btn-main:active {
+        transform: scale(0.96);
+      }
+
+      /* Da div */
+      .da-div {
+        background: linear-gradient(to right, #fce7f3, #fee2e2);
+        border-radius: 20px;
+        padding: clamp(16px, 5vw, 32px);
+        margin-bottom: 20px;
+        cursor: pointer;
+        border: 3px solid #f9a8d4;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: background 0.2s;
+      }
+
+      .da-div:active {
+        background: linear-gradient(to right, #fbcfe8, #fecaca);
+      }
+
+      /* Nu buton fix jos pe mobil */
+      #nu-btn {
+        background: #e5e7eb;
+        color: #374151;
+        font-weight: 700;
+        font-size: clamp(16px, 4vw, 22px);
+        padding: 14px 40px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        -webkit-appearance: none;
+      }
+
+      .vintage-text {
+        font-size: clamp(15px, 4vw, 21px);
+        line-height: 1.8;
+        color: #451a03;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-gradient-to-br from-pink-400 via-red-400 to-purple-500 min-h-screen flex items-center justify-center relative overflow-x-hidden"
+  >
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none"></div>
+
+    <!-- Card principal -->
+    <div
+      onclick="startSurprise()"
+      class="relative z-10 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 max-w-sm w-full mx-4 text-center cursor-pointer active:scale-95 transition-all border-4 border-white"
+    >
+      <div class="emoji-lg animate-bounce mb-4">❤️</div>
+      <h1 class="title-lg font-bold text-red-600 mb-2">
+        Pentru Andriușca mea ❤️
+      </h1>
+      <p class="title-sm text-pink-700 font-medium">Apasă aici</p>
+    </div>
+
+    <!-- MODAL 1: Ți-a fost dor? -->
+    <div id="modal1" class="modal-overlay">
+      <div class="modal-box modal-inner">
+        <h2 class="title-lg font-bold text-pink-600 mb-6">
+          Ți-a fost dor de mine?;)
+        </h2>
+
+        <div id="da-div" class="da-div mb-5">
+          <p class="title-sm font-semibold text-pink-700">
+            Da foarte tare, iubirea mea, fat frumos, galubasu meu!
+          </p>
+          <div class="emoji-md mt-3">❤️❤️❤️</div>
+          <p class="text-pink-500 text-xs mt-2">Ține apăsat 1 secundă...</p>
+        </div>
+
+        <button id="nu-btn">Nu</button>
+      </div>
+    </div>
+
+    <!-- MODAL Greșit -->
+    <div id="modalGresit" class="modal-overlay">
+      <div class="modal-box modal-inner">
+        <div class="emoji-lg mb-4">💔</div>
+        <h2 class="title-lg font-bold text-red-500 mb-1">Greșit!</h2>
+        <p class="title-sm text-gray-600 mb-6">Ti-a fost dor!!!!</p>
+        <img
+          id="photo-gresit"
+          src="nervos.jpg"
+          class="round-photo mx-auto rounded-full object-cover border-8 border-red-300 shadow-2xl mb-6"
+          style="
+            width: clamp(140px, 40vw, 200px);
+            height: clamp(140px, 40vw, 200px);
+          "
+          alt="Vlad"
+        />
+        <button class="btn-main" onclick="goToCadou()">
+          Știu si mie tot mia fost! Hai mai departe ❤️
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL Felicitări -->
+    <div id="modalFelicitari" class="modal-overlay">
+      <div class="modal-box modal-inner">
+        <div class="emoji-md mb-3">🎉💖🎉</div>
+        <h2 class="title-lg font-bold text-pink-600 mb-4">
+          Felicitări! Ai ales corect! ❤️
+        </h2>
+        <img
+          id="photo-felicitari"
+          src="photo_2026-04-18_20-38-17.jpg"
+          class="round-photo mx-auto rounded-full object-cover border-8 border-pink-400 shadow-2xl mb-6"
+          style="
+            width: clamp(140px, 40vw, 200px);
+            height: clamp(140px, 40vw, 200px);
+          "
+          alt="Vlad"
+        />
+        <button class="btn-main" onclick="goToCadou()">
+          Hai mai departe, iubirea mea! ❤️
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL Cadou -->
+    <div id="modal4" class="modal-overlay">
+      <div class="modal-box modal-inner">
+        <h2 class="title-lg font-bold text-pink-600 mb-4">
+          Așa și am știut! 💕
+        </h2>
+        <p class="title-md text-pink-700 mb-6">Am un cadou pentru tine...</p>
+        <div
+          onclick="showFlower()"
+          class="emoji-xl cursor-pointer active:scale-95 transition-transform inline-block"
+        >
+          🎁
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL Floare -->
+    <div id="modal5" class="modal-overlay">
+      <div class="modal-box modal-inner">
+        <div class="emoji-xl">🌹</div>
+        <h2 class="title-lg font-bold text-red-500 mt-4 mb-6">
+          O floare mare pentru tine!
+        </h2>
+        <button class="btn-main" onclick="goToPlic()">Următorul cadou →</button>
+      </div>
+    </div>
+
+    <!-- MODAL Plic -->
+    <div id="modal6" class="modal-overlay">
+      <div class="modal-box modal-inner">
+        <h2 class="title-lg font-bold text-pink-600 mb-6">
+          Un plic special pentru tine
+        </h2>
+        <div
+          onclick="openLetter()"
+          class="emoji-xl cursor-pointer active:scale-95 transition-transform inline-block"
+        >
+          📬
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrisoare -->
+    <div id="modal7" class="modal-overlay" style="padding: 12px">
+      <div
+        class="modal-inner"
+        style="width: 100%; max-width: 480px; margin: auto"
+      >
+        <div class="vintage-letter rounded-3xl p-6 text-left leading-relaxed">
+          <div
+            style="font-size: 32px; position: absolute; top: -14px; right: 16px"
+          >
+            💌
+          </div>
+          <div
+            class="text-center font-light tracking-widest border-b pb-3 mb-6"
+            style="
+              font-size: clamp(18px, 5vw, 26px);
+              color: #78350f;
+              border-color: rgba(120, 53, 15, 0.3);
+            "
+          >
+            Dragă Andriușca
+          </div>
+          <p class="vintage-text">
+            Te iubesc, iubitica!<br /><br />
+            Andriușca frumoasa mea, soarele meu în zile posomorâte și
+            medicamentul meu în zile cu dureri<br /><br />
+            <strong
+              style="
+                font-size: clamp(16px, 4.5vw, 22px);
+                display: block;
+                margin-top: 12px;
+              "
+              >VLAD</strong
+            >
+            cel mai norocos iubit ❤️
+          </p>
+          <div class="text-center mt-8">
+            <button
+              class="btn-main"
+              onclick="goToFinal()"
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: linear-gradient(to right, #dc2626, #db2777);
+              "
+            >
+              Eu pe tine tot te iubesc
+              <span style="font-size: 24px">❤️❤️❤️❤️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL FINAL -->
+    <div id="modal8" class="modal-overlay">
+      <div class="modal-box modal-inner">
+        <img
+          id="photo-final"
+          src="photo_2026-04-18_20-38-23.jpg"
+          class="round-photo mx-auto rounded-full object-cover border-8 border-pink-400 shadow-2xl mb-6"
+          style="
+            width: clamp(160px, 48vw, 240px);
+            height: clamp(160px, 48vw, 240px);
+          "
+          alt="Vlad"
+        />
+        <h2 class="title-lg font-bold text-pink-600">Iubicul meu ❤️</h2>
+        <p class="title-sm text-red-500 mt-2 mb-6">
+          Eu stiu ca esti cel mai frumos si fermecator!!!!!
+        </p>
+        <button
+          onclick="sendKisses()"
+          class="btn-main"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(to right, #ec4899, #ef4444, #f43f5e);
+          "
+        >
+          💋 Trimite pupicii
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let currentModal = null;
+
+      function createFloatingHearts() {
+        const container = document.getElementById("hearts-container");
+        const emojis = ["❤️", "💕", "💖", "💗", "💘"];
+        const count = window.innerWidth < 500 ? 25 : 50;
+        for (let i = 0; i < count; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart-float";
+          heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = Math.random() * 14 + 10 + "s";
+          heart.style.animationDelay = "-" + Math.random() * 25 + "s";
+          container.appendChild(heart);
+        }
+      }
+
+      function showModal(id) {
+        if (currentModal) hideModal(currentModal);
+        const modal = document.getElementById(id);
+        modal.classList.add("active");
+        currentModal = id;
+        modal.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+
+      function hideModal(id) {
+        const modal = document.getElementById(id);
+        modal.classList.remove("active");
+        if (currentModal === id) currentModal = null;
+        document.body.style.overflow = "";
+      }
+
+      function startSurprise() {
+        showModal("modal1");
+        setupNuButton();
+        setupLongPressDa();
+      }
+
+      function setupNuButton() {
+        const nuBtn = document.getElementById("nu-btn");
+
+        // Counter pentru câte ori a fugit butonul
+        let dodgeCount = 0;
+
+        // Resetăm poziția și counter-ul
+        nuBtn.style.position = "";
+        nuBtn.style.left = "";
+        nuBtn.style.top = "";
+        nuBtn._dodgeCount = 0;
+
+        function dodge() {
+          // Dacă a fugit deja de 2 ori, nu mai fuge
+          if (nuBtn._dodgeCount >= 2) return;
+
+          nuBtn._dodgeCount++;
+
+          const btnW = 130;
+          const btnH = 55;
+          const maxX = window.innerWidth - btnW - 10;
+          const maxY = window.innerHeight - btnH - 10;
+          const newX = 10 + Math.random() * (maxX - 10);
+          const newY = 10 + Math.random() * (maxY - 10);
+
+          nuBtn.style.position = "fixed";
+          nuBtn.style.left = newX + "px";
+          nuBtn.style.top = newY + "px";
+          nuBtn.style.zIndex = "9999";
+        }
+
+        // Desktop: mouseenter
+        nuBtn.addEventListener("mouseenter", () => {
+          if (nuBtn._dodgeCount < 2) setTimeout(dodge, 180);
+        });
+
+        // Mobil: touchstart fuge înainte de tap
+        nuBtn.addEventListener(
+          "touchstart",
+          (e) => {
+            if (nuBtn._dodgeCount < 2) {
+              e.preventDefault();
+              dodge();
+            }
+            // Dacă _dodgeCount >= 2, lăsăm evenimentul să treacă normal (click va funcționa)
+          },
+          { passive: false },
+        );
+
+        nuBtn.addEventListener("click", () => {
+          // Funcționează întotdeauna la click, indiferent de dodge count
+          nuBtn.style.position = "";
+          nuBtn.style.left = "";
+          nuBtn.style.top = "";
+          nuBtn._dodgeCount = 0;
+          hideModal("modal1");
+          showModal("modalGresit");
+        });
+      }
+
+      function setupLongPressDa() {
+        const daDiv = document.getElementById("da-div");
+        let timer = null;
+        const pressTime = 850;
+
+        const start = (e) => {
+          e.preventDefault();
+          daDiv.style.transform = "scale(0.97)";
+          timer = setTimeout(() => {
+            daDiv.style.transform = "";
+            hideModal("modal1");
+            const nb = document.getElementById("nu-btn");
+            nb.style.position = "";
+            nb.style.left = "";
+            nb.style.top = "";
+            showModal("modalFelicitari");
+          }, pressTime);
+        };
+
+        const cancel = () => {
+          clearTimeout(timer);
+          daDiv.style.transform = "";
+        };
+
+        daDiv.addEventListener("mousedown", start);
+        daDiv.addEventListener("mouseup", cancel);
+        daDiv.addEventListener("mouseleave", cancel);
+        daDiv.addEventListener("touchstart", start, { passive: false });
+        daDiv.addEventListener("touchend", cancel);
+        daDiv.addEventListener("touchcancel", cancel);
+      }
+
+      function goToCadou() {
+        hideModal("modalGresit");
+        hideModal("modalFelicitari");
+        const nb = document.getElementById("nu-btn");
+        nb.style.position = "";
+        nb.style.left = "";
+        nb.style.top = "";
+        showModal("modal4");
+      }
+
+      function showFlower() {
+        hideModal("modal4");
+        showModal("modal5");
+      }
+
+      function goToPlic() {
+        hideModal("modal5");
+        showModal("modal6");
+      }
+
+      function openLetter() {
+        hideModal("modal6");
+        showModal("modal7");
+      }
+
+      function goToFinal() {
+        hideModal("modal7");
+        showModal("modal8");
+      }
+
+      function sendKisses() {
+        const count = window.innerWidth < 500 ? 30 : 55;
+
+        for (let i = 0; i < count; i++) {
+          const kiss = document.createElement("div");
+          kiss.className = "kiss";
+          kiss.textContent = "💋";
+
+          kiss.style.left = Math.random() * 100 + "vw";
+          kiss.style.top = Math.random() * 100 + "vh";
+
+          const size = 22 + Math.random() * 30;
+          kiss.style.fontSize = size + "px";
+
+          const angle = Math.random() * 360;
+          const distance = 150 + Math.random() * 300;
+          const x = Math.cos((angle * Math.PI) / 180) * distance;
+          const y = Math.sin((angle * Math.PI) / 180) * distance - 80;
+
+          kiss.style.setProperty("--x", `${x}px`);
+          kiss.style.setProperty("--y", `${y}px`);
+          kiss.style.animationDuration = 2.6 + Math.random() * 1.6 + "s";
+          kiss.style.animationDelay = Math.random() * 0.8 + "s";
+
+          document.body.appendChild(kiss);
+          setTimeout(() => kiss.remove(), 5000);
+        }
+      }
+
+      window.onload = function () {
+        createFloatingHearts();
+
+        document.getElementById("photo-gresit").src = "nervos.jpg";
+        document.getElementById("photo-felicitari").src =
+          "photo_2026-04-18_20-38-17.jpg";
+        document.getElementById("photo-final").src =
+          "photo_2026-04-18_20-38-23.jpg";
+      };
+    </script>
+  </body>
+</html>
